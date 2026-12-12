@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "dataset_id": "careerpilot-retrieval-v1",
+  "chunk_size": 700,
+  "overlap": 100,
+  "documents": [
+    {
+      "id": "android-room",
+      "text": "Illustrative Android persistence study notes. Use the Room persistence library to store structured application data offline in a local SQLite database. An entity defines a table, a DAO provides read and write queries, and a database class ties them together. Room is useful for a notes app that keeps records available when the phone has no internet. Room does not perform HTTP network requests."
+    },
+    {
+      "id": "android-retrofit",
+      "text": "Illustrative Android networking study notes. Retrofit is an HTTP client library used to call remote REST APIs. Define endpoints using an interface and annotations such as GET and POST. A converter maps JSON responses to data objects. Retrofit handles network communication; durable offline records require a separate local database such as Room."
+    },
+    {
+      "id": "compose-state",
+      "text": "Illustrative Jetpack Compose UI study notes. A ViewModel exposes screen state through StateFlow, and a Compose screen observes that state to render its interface. Hoist state so the caller owns the value and receives events from stateless components. UI events request state changes; updated state causes affected UI content to recompose."
+    },
+    {
+      "id": "sql-joins",
+      "text": "Illustrative relational database study notes. An INNER JOIN returns rows whose join keys match in both tables. A LEFT JOIN preserves every row from the left table and supplies NULL for unmatched right-table columns. Join Customers to Orders using customer_id. Aggregate order amounts with SUM and GROUP BY to calculate each customer total."
+    },
+    {
+      "id": "git-branches",
+      "text": "Illustrative Git collaboration study notes. Create a feature branch to work separately from the main development line. Review changes, stage intended files, and commit them with a descriptive message. Fetch remote updates before comparing branches. During a merge conflict, inspect the conflicting text, keep the intended combined content, and commit the resolution. Do not commit local environment secrets."
+    },
+    {
+      "id": "unit-tests",
+      "text": "Illustrative automated testing study notes. A unit test supplies known input, runs a small behavior, and checks the expected result. Test boundary cases as well as typical inputs. Replace external network calls with controlled test doubles for repeatable offline checks. A regression test captures an observed bug so a later code change cannot silently reintroduce it."
+    },
+    {
+      "id": "password-storage",
+      "text": "Illustrative authentication study notes. Store passwords using a purpose-built password hashing function with a unique salt, rather than plaintext. Verification checks an entered password against the stored hash using the password hashing library. Password hashing is different from reversible encryption. Never print credentials in application logs or commit them to source control."
+    },
+    {
+      "id": "css-layout",
+      "text": "Illustrative web interface study notes. CSS Flexbox arranges items along a primary axis, while Grid supports two-dimensional rows and columns. Media queries adapt styling to different screen widths. Responsive layouts adjust spacing and structure for mobile and desktop screens. Semantic HTML, readable fonts, and sufficient color contrast help accessibility."
+    }
+  ],
+  "questions": [
+    {
+      "id": "offline-notes",
+      "question": "How can my Android notes app keep structured records available without internet?",
+      "relevant_document_ids": [
+        "android-room"
+      ],
+      "rationale": "Room is the source dedicated to durable offline notes and SQLite persistence."
+    },
+    {
+      "id": "room-components",
+      "question": "Which three Room components define tables, queries, and the database?",
+      "relevant_document_ids": [
+        "android-room"
+      ],
+      "rationale": "Only the Room source defines entities, DAOs and a database class."
+    },
+    {
+      "id": "http-endpoints",
+      "question": "How do I define GET and POST endpoints and convert JSON responses in an Android HTTP client?",
+      "relevant_document_ids": [
+        "android-retrofit"
+      ],
+      "rationale": "Retrofit explains endpoint interfaces, annotations and JSON conversion."
+    },
+    {
+      "id": "ui-state-flow",
+      "question": "How does a Compose screen receive state from a ViewModel and react to UI events?",
+      "relevant_document_ids": [
+        "compose-state"
+      ],
+      "rationale": "The Compose source describes ViewModel, StateFlow, events and recomposition."
+    },
+    {
+      "id": "state-hoisting",
+      "question": "What does it mean for a caller to own state and receive events from a stateless UI component?",
+      "relevant_document_ids": [
+        "compose-state"
+      ],
+      "rationale": "State hoisting is defined in the Compose source."
+    },
+    {
+      "id": "unmatched-customers",
+      "question": "Which SQL join keeps customers that have no matching orders?",
+      "relevant_document_ids": [
+        "sql-joins"
+      ],
+      "rationale": "LEFT JOIN preserves unmatched left-table rows."
+    },
+    {
+      "id": "customer-totals",
+      "question": "How can I combine Customers and Orders and calculate total order amounts per customer?",
+      "relevant_document_ids": [
+        "sql-joins"
+      ],
+      "rationale": "The SQL source supplies the join key plus SUM and GROUP BY."
+    },
+    {
+      "id": "feature-work",
+      "question": "How can I isolate a new feature from main and handle conflicting text when merging?",
+      "relevant_document_ids": [
+        "git-branches"
+      ],
+      "rationale": "The Git source covers feature branches and merge conflicts."
+    },
+    {
+      "id": "repeatable-network-tests",
+      "question": "How do I make a unit test repeatable without real network calls and prevent a fixed bug returning?",
+      "relevant_document_ids": [
+        "unit-tests"
+      ],
+      "rationale": "The testing source describes external test doubles and regression tests."
+    },
+    {
+      "id": "password-verification",
+      "question": "How should a login system store and verify passwords without saving plaintext?",
+      "relevant_document_ids": [
+        "password-storage"
+      ],
+      "rationale": "The password source describes purpose-built salted hashing and verification."
+    },
+    {
+      "id": "responsive-web",
+      "question": "Which CSS tools arrange rows and columns and adapt a webpage for mobile screen widths?",
+      "relevant_document_ids": [
+        "css-layout"
+      ],
+      "rationale": "The CSS source covers Grid, Flexbox and media queries."
+    },
+    {
+      "id": "offline-and-remote",
+      "question": "Which Android libraries handle durable local notes and HTTP communication with remote REST endpoints?",
+      "relevant_document_ids": [
+        "android-room",
+        "android-retrofit"
+      ],
+      "rationale": "Both persistence and networking source documents are labelled relevant."
+    },
+    {
+      "id": "ui-and-storage",
+      "question": "Where are ViewModel screen-state updates and durable Android SQLite records explained?",
+      "relevant_document_ids": [
+        "compose-state",
+        "android-room"
+      ],
+      "rationale": "The question explicitly asks for the UI state and storage sources."
+    },
+    {
+      "id": "unknown-salary",
+      "question": "What exact salary has a company offered this particular applicant?",
+      "relevant_document_ids": [],
+      "rationale": "No document contains an applicant salary offer."
+    },
+    {
+      "id": "unknown-interview-date",
+      "question": "What is the date and time of my scheduled job interview?",
+      "relevant_document_ids": [],
+      "rationale": "The corpus contains no personal interview schedule."
+    },
+    {
+      "id": "unknown-company-policy",
+      "question": "What is the current vacation policy at Example Employer?",
+      "relevant_document_ids": [],
+      "rationale": "The study sources contain no employer vacation policy."
+    }
+  ],
+  "gates": {
+    "min_mean_recall": 0.85,
+    "min_hit_rate": 1.0,
+    "min_mrr": 0.8
+  }
+}

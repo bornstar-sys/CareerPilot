@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "bank_id": "careerpilot-interviews-v2",
+  "tracks": [
+    {
+      "id": "android-junior",
+      "title": "Junior Android practice",
+      "question_ids": [
+        "room-basics",
+        "compose-state",
+        "retrofit-basics"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "room-basics",
+      "prompt": "For an Android notes app that works offline, explain Room, the roles of an entity, a DAO and the database class, and whether Room also makes HTTP requests.",
+      "criteria": [
+        {
+          "id": "local-storage",
+          "title": "Local persistence",
+          "partial": "Identifies local storage, but omits SQLite or offline availability.",
+          "met": "Explains that Room persists structured data in local SQLite for offline use."
+        },
+        {
+          "id": "entity",
+          "title": "Entity",
+          "partial": "Correctly identifies an entity as stored data or a table, but does not explain both the table mapping and fields as columns.",
+          "met": "Explains that an entity represents a database table and its fields represent columns."
+        },
+        {
+          "id": "dao",
+          "title": "DAO",
+          "partial": "Mentions database access without explaining operations.",
+          "met": "Explains that a DAO defines queries and read/write operations for stored data."
+        },
+        {
+          "id": "database",
+          "title": "Database class",
+          "partial": "Mentions a database class but not how it connects the components.",
+          "met": "Explains that the database class declares entities and exposes DAOs."
+        },
+        {
+          "id": "network-boundary",
+          "title": "Network boundary",
+          "partial": "Correctly states that Room does not make HTTP requests OR identifies a separate networking client, but does not explain both parts.",
+          "met": "States that Room does not make HTTP requests; a separate client such as Retrofit handles them."
+        }
+      ],
+      "reference_answer": "Room keeps structured data in an on-device SQLite database so notes remain available offline. An entity maps to a table, with fields for columns. A DAO declares queries and read/write methods. The database class declares the entities and exposes the DAOs. HTTP requests belong to a separate networking client such as Retrofit, not Room."
+    },
+    {
+      "id": "compose-state",
+      "prompt": "Describe one way to manage a Compose screen with a ViewModel and StateFlow: who owns and changes state, how the UI observes it with lifecycle awareness, how events travel, and why state hoisting helps.",
+      "criteria": [
+        {
+          "id": "state-owner",
+          "title": "State ownership",
+          "partial": "Mentions a ViewModel but not its responsibility for screen state.",
+          "met": "Places screen state and its update logic in the ViewModel."
+        },
+        {
+          "id": "readonly-state",
+          "title": "Read-only state",
+          "partial": "Exposes StateFlow but does not explain restricting external mutation.",
+          "met": "Keeps MutableStateFlow private and exposes read-only StateFlow to the UI."
+        },
+        {
+          "id": "lifecycle",
+          "title": "Lifecycle-aware observation",
+          "partial": "Mentions observing state but not lifecycle-aware collection.",
+          "met": "Uses lifecycle-aware collection, such as collectAsStateWithLifecycle, to observe StateFlow as Compose state."
+        },
+        {
+          "id": "events",
+          "title": "Events and updates",
+          "partial": "Mentions callbacks or updates without their direction.",
+          "met": "Describes UI events going to the state owner, which updates state observed by the UI."
+        },
+        {
+          "id": "hoisting",
+          "title": "State hoisting",
+          "partial": "Mentions shared or reusable state without explaining moving ownership.",
+          "met": "Explains moving state to a shared owner and passing values and callbacks to reusable composables."
+        }
+      ],
+      "reference_answer": "The ViewModel owns screen state and its update logic. It keeps a private MutableStateFlow and exposes a read-only StateFlow. The screen observes that flow as Compose state using collectAsStateWithLifecycle. UI events call ViewModel methods; those methods update the state and the UI observes the changes. Hoisting moves ownership to a shared state holder, while child composables receive values and callbacks, making them easier to reuse and test."
+    },
+    {
+      "id": "retrofit-basics",
+      "prompt": "Explain how Retrofit calls a remote REST service. Cover interface annotations, JSON conversion, handling unsuccessful HTTP responses and connection failures, and whether Retrofit replaces a local Room database.",
+      "criteria": [
+        {
+          "id": "http-role",
+          "title": "HTTP role",
+          "partial": "Mentions networking without remote HTTP API communication.",
+          "met": "Identifies Retrofit as an HTTP client for calling remote REST APIs."
+        },
+        {
+          "id": "endpoints",
+          "title": "Endpoint declarations",
+          "partial": "Mentions an interface or annotations without mapping methods and paths.",
+          "met": "Explains that interface methods use HTTP annotations such as GET or POST with endpoint paths."
+        },
+        {
+          "id": "conversion",
+          "title": "JSON conversion",
+          "partial": "Mentions JSON or models without explaining conversion.",
+          "met": "Explains that a configured converter maps JSON bodies to application data objects."
+        },
+        {
+          "id": "failures",
+          "title": "Failure handling",
+          "partial": "Discusses only unsuccessful HTTP responses or only connection failures.",
+          "met": "Distinguishes unsuccessful HTTP responses from connection failures and handles both without treating them as successful data."
+        },
+        {
+          "id": "persistence-boundary",
+          "title": "Persistence boundary",
+          "partial": "Mentions local storage separately without stating Retrofit does not provide it.",
+          "met": "States that Retrofit does not replace durable local storage; use a separate database such as Room."
+        }
+      ],
+      "reference_answer": "Retrofit calls remote REST APIs over HTTP. An interface declares endpoint methods with annotations such as GET or POST and a path. A configured JSON converter maps response bodies to application objects. Handle unsuccessful HTTP responses and connection failures separately, presenting an error instead of success data. Retrofit provides network access; a separate database such as Room stores records durably on the device."
+    }
+  ]
+}

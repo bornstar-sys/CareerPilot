@@ -9,8 +9,17 @@ expose it through FastAPI, then integrate an Android application.
 
 Phases 0–4 are implemented and verified for the current local CLI scope.
 Phase 4 adds local document retrieval and cited, extractive document answers.
-Phase 5 evaluation is next. Phase 4 Git publication is tracked separately in
-[development progress](docs/progress.md).
+Phase 4 was committed and pushed as `1ad8d88`, followed by indentation fix
+`e7ab54f`. Phase 5 Step 1 offline evaluation is verified on Windows.
+Step 2 real retrieval is also verified on Windows. Step 3's final fixed-context
+live answer run passed 10/10 checks and stored-output review after a quotation
+prompt correction. Step 4 Windows tests and all eight live calibration cases
+passed. A subsequent diagnostic captured spliced quotes and unsupported full
+marks for an incomplete interactive answer. The strengthened v2 prompt/rubric
+passed the targeted recheck. A full-suite attempt then passed five cases before
+an InterviewLLMError stopped the run. [Safe error details and a one-case recheck](docs/phase5-interview-provider-error.md)
+are prepared; remaining coverage and interactive completion are pending. See
+[development progress](docs/progress.md) and [evaluation instructions](docs/phase5-evaluation.md).
 
 Verified on Windows with Python 3.13.16:
 
@@ -37,6 +46,114 @@ The skill-comparison agent and document-Q&A agent have separate explicit entry
 points. Document passages never become verified profile skills or silently
 update memory. LangGraph, general iterative planning, FastAPI, Android,
 authentication and cloud deployment are not implemented yet.
+
+## Offline evaluation (Phase 5 Step 1)
+
+From `backend`, using the existing environment:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate.py
+```
+
+This runs 26 versioned cases: 6 skill comparisons, 8 agent/memory cases and
+12 document-answer cases. Real comparison, planner parsing, execution, SQLite
+memory and citation validation run against scripted generation/retrieval.
+No API key, Docker, model download or paid service is needed. A 100% pass rate
+means these scripted contracts passed; it is not a live model accuracy score.
+
+For a JSON report, add `--output data/evaluations/phase5-step1.json` with a new
+filename on each run. The directory is already ignored. Exit codes are 0 for
+all passed, 1 for failed checks, and 2 for a dataset or report-file error.
+[Full instructions and remaining Phase 5 work](docs/phase5-evaluation.md).
+
+Step 1 was verified on Windows: 348 passed, 11 skipped, 200 subtests;
+26/26 scripted cases passed.
+
+## Real retrieval evaluation (Phase 5 Step 2)
+
+`backend/scripts/evaluate_retrieval.py` indexes 8 fictional study documents
+using the cached local BGE model and PostgreSQL. It scores 13 labelled questions
+and separately records 3 negative controls. Recall@3, Hit Rate@3 and MRR@3 use
+actual retrieved chunks, with owner/document filtering and source-integrity
+checks. The runner uses random evaluation owners and cleans up its documents.
+No Groq calls or profile-memory writes occur. See the
+[Step 2 run instructions](docs/phase5-retrieval-evaluation.md).
+
+Step 2 is verified on Windows: 386 tests and 200 subtests passed, 13 database
+tests intentionally skipped by default; the two new database tests passed
+separately. Real Recall@3, Hit Rate@3 and MRR@3 were all 1.000 on the 13 labelled
+questions. All five scope checks passed and evaluation cleanup completed.
+The three unsupported questions still retrieved unrelated sources, with top
+similarities about 0.448, 0.454 and 0.491. Similarity is not evidence sufficiency.
+
+## Live answer evaluation (Phase 5 Step 3)
+
+From `backend`, preview the selected cases without reading credentials or making
+requests:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_answers.py
+```
+
+The suite has 10 fixed-context cases and needs at most 8 Groq requests when
+explicitly enabled with `--live`. It covers supported evidence, the three
+unsupported questions, conflicting sources, embedded instructions and zero-call
+paths. Actual retrieval is not repeated in this step. The runner stops on the
+first provider exception, has no automatic retries or paid fallback, and saves
+completed cases for review. Automated passes never replace human review.
+
+[Step 3 instructions](docs/phase5-answer-evaluation.md) explain how to run and
+inspect the report. The original Step 3 Windows suite passed 423 tests and 200 subtests, with 13
+database tests skipped. The first live run passed 9/10 cases; stored-output review
+identified inserted ellipses that joined nonadjacent fragments in the two-source
+case. Exact-quote validation correctly rejected that response.
+
+A focused prompt clarification now requires uninterrupted source spans and
+separate entries for disjoint evidence. The validator and evaluation labels are
+unchanged. The updated preparation suite passes 429 tests and 200 subtests, with
+13 database tests skipped. [Review and targeted recheck instructions](docs/phase5-answer-review-2026-11-07.md).
+The user verified 429 tests and 200 subtests on Windows, with 13 intentional
+skips. The targeted recheck passed 1/1; a separate full run with the updated
+prompt passed 10/10 using 8 requests. Stored-output review agrees with all ten
+results. Reports retain human review pending; this is assistant-assisted review
+of a small observed set, not an independent sign-off or general accuracy claim.
+
+## Mock interviews (Phase 5 Step 4)
+
+A curated junior Android track has three questions on Room, Compose state and
+Retrofit. Each answer is assessed against five explicit criteria, worth 0, 1 or
+2 points each. The application validates candidate quotations and computes the
+total. Scores describe answer coverage, not overall proficiency or hiring fitness.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/mock_interview.py
+.\.venv\Scripts\python.exe scripts/evaluate_interviews.py
+```
+
+Both commands preview without dotenv access or API calls. The evaluation has
+nine cases in version 2 and at most eight live requests, including the observed
+incomplete Room answer alongside the original eight cases. Interactive sessions use
+one request per nonblank answer, up to three questions. No transcripts or profile
+updates are saved. [Step 4 instructions](docs/phase5-mock-interviews.md) cover
+explicit live commands, limits, rubric review and new report paths.
+
+Preparation suite: 514 passed, 13 skipped, 200 subtests; 85 new offline tests.
+Existing scripted contracts remain 26/26. No live interview or database calls
+were made in the preparation workspace. The user subsequently verified 514 tests
+and all eight live calibration cases on Windows. Assistant-assisted review agreed
+with the stored grades and feedback. The interactive run then stopped on its
+first nonblank answer because validation failed. The new diagnostic preserves
+one response for review. After the Windows test-encoding correction, 532 tests
+and 200 subtests passed on Windows, with 13 intentional skips. The captured
+response inserted ellipses into two quotes and inferred content absent from the
+answer. The quotation validator correctly rejected it. Version 2 clarifies
+partial credit and adds the observed answer to evaluation. The new preparation
+suite passed 541 tests, 13 skipped and 200 subtests, then the user verified the
+same counts on Windows. The v2 targeted case passed and was reviewed. The full
+attempt recorded five reviewed passes, one provider/completion error and three
+unexecuted cases. The original 8/8 result belongs to version 1. A safe-error-detail
+patch now passes 546 preparation tests, 13 skipped and 200 subtests. No complete
+v2 run or Phase 5 completion is claimed.
 
 ## Stack
 

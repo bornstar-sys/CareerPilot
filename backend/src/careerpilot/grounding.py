@@ -37,6 +37,16 @@ Select 1 to 4 short, relevant, self-contained quotations. Each quote must be a
 verbatim contiguous substring, at most 600 characters, preserving punctuation
 and case. Preserve qualifications and negations. Do not paraphrase or add an
 answer field. Use only the supplied source_id labels. Never manufacture IDs.
+Copy each quote from one uninterrupted span of a single passage. Never insert
+"..." or "…" to shorten a quote; those characters are allowed only when they
+literally occur in that source span. Do not join nonadjacent sentences or fragments
+inside one quote. If separated spans are needed, use separate evidence entries,
+repeating the source_id when necessary, within the four-entry limit.
+For a question with multiple parts, select a short relevant quote for each part
+from its supporting source. One source need not answer every part. Prefer the
+shortest self-contained sentence that supplies the needed evidence rather than
+combining distant sentences. Before returning JSON, check that every quote can
+be found exactly, from start to end, in its named passage.
 When the evidence does not answer the question, return exactly:
 {"status":"insufficient_evidence","evidence":[]}
 Output JSON only, with no Markdown fences, commentary, or extra keys.
